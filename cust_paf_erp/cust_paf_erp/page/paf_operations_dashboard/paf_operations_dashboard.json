@@ -1,0 +1,26 @@
+{
+ "content": null,
+ "creation": "2026-12-02 10:32:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-02 10:32:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cust PAF ERP",
+ "name": "paf-operations-dashboard",
+ "owner": "Administrator",
+ "page_name": "paf-operations-dashboard",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Purchase Manager"},
+  {"role": "Purchase User"},
+  {"role": "Stock Manager"},
+  {"role": "Stock User"},
+  {"role": "Manufacturing Manager"},
+  {"role": "Manufacturing User"},
+  {"role": "Sales Manager"}
+ ],
+ "standard": "Yes",
+ "style": null,
+ "title": "PAF Operations Dashboard"
+}

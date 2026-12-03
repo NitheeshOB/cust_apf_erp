@@ -1,0 +1,260 @@
+{
+ "actions": [],
+ "autoname": "format:WFPS-{YYYY}-{#####}",
+ "creation": "2026-12-01 15:25:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sheet_details_section",
+  "sheet_title",
+  "formula_ref",
+  "finished_item",
+  "sheet_details_cb",
+  "effective_from",
+  "effective_to",
+  "amended_from",
+  "costing_section",
+  "raw_material_cost_per_ton",
+  "consumption_expenditure_pct",
+  "consumption_expenditure_amt",
+  "costing_cb",
+  "labour_charge_per_ton",
+  "total_cost_price_per_ton",
+  "pricing_section",
+  "margin_percentage",
+  "selling_price_per_ton",
+  "selling_price_per_kg",
+  "pricing_cb",
+  "bag_size_kg",
+  "selling_price_per_bag",
+  "legacy_section",
+  "legacy_software_rate_per_ton",
+  "legacy_cb",
+  "variance_vs_legacy_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "sheet_details_section",
+   "fieldtype": "Section Break",
+   "label": "Price Sheet Window & Formula"
+  },
+  {
+   "fieldname": "sheet_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sheet Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "formula_ref",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Feed Formula",
+   "options": "Feed Formula Master",
+   "reqd": 1
+  },
+  {
+   "fieldname": "finished_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Finished Feed Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "sheet_details_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective To",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Weekly Feed Price Sheet",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "costing_section",
+   "fieldtype": "Section Break",
+   "label": "Moving Average Costing & Overheads"
+  },
+  {
+   "default": "0",
+   "fieldname": "raw_material_cost_per_ton",
+   "fieldtype": "Currency",
+   "label": "Raw Material Cost per Ton",
+   "read_only": 1
+  },
+  {
+   "default": "1.5",
+   "fieldname": "consumption_expenditure_pct",
+   "fieldtype": "Percent",
+   "label": "Consumption Overhead (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "consumption_expenditure_amt",
+   "fieldtype": "Currency",
+   "label": "Overhead Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "costing_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "labour_charge_per_ton",
+   "fieldtype": "Currency",
+   "label": "Labour Charge per Ton"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_cost_price_per_ton",
+   "fieldtype": "Currency",
+   "label": "Total Cost Price per Ton",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Selling Price & Bag Rate"
+  },
+  {
+   "default": "8.0",
+   "fieldname": "margin_percentage",
+   "fieldtype": "Percent",
+   "label": "Selling Margin (%)",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "selling_price_per_ton",
+   "fieldtype": "Currency",
+   "label": "Selling Price per Ton",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "selling_price_per_kg",
+   "fieldtype": "Currency",
+   "label": "Selling Price per Kg",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pricing_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "fieldname": "bag_size_kg",
+   "fieldtype": "Float",
+   "label": "Bag Size (kg)"
+  },
+  {
+   "default": "0",
+   "fieldname": "selling_price_per_bag",
+   "fieldtype": "Currency",
+   "label": "Selling Price per Bag",
+   "read_only": 1
+  },
+  {
+   "fieldname": "legacy_section",
+   "fieldtype": "Section Break",
+   "label": "Legacy Software Rate Comparison"
+  },
+  {
+   "default": "0",
+   "fieldname": "legacy_software_rate_per_ton",
+   "fieldtype": "Currency",
+   "label": "Legacy Software Rate per Ton"
+  },
+  {
+   "fieldname": "legacy_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "variance_vs_legacy_pct",
+   "fieldtype": "Float",
+   "label": "Variance vs Legacy (%)",
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-01 15:25:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cust PAF ERP",
+ "name": "Weekly Feed Price Sheet",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

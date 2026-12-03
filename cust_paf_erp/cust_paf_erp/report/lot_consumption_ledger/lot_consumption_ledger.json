@@ -1,0 +1,18 @@
+{
+ "add_total_row": 1,
+ "creation": "2026-12-01 15:35:00.000000",
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Cust PAF ERP",
+ "name": "Lot Consumption Ledger",
+ "ref_doctype": "Stock Entry",
+ "report_name": "Lot Consumption Ledger",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Stock Manager"},
+  {"role": "Stock User"},
+  {"role": "Manufacturing Manager"},
+  {"role": "Manufacturing User"}
+ ]
+}

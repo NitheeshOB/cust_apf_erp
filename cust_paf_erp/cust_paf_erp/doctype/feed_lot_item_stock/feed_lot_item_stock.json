@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "creation": "2026-12-01 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "current_qty_kg",
+  "started_on",
+  "default_shelf_life_days",
+  "item_avg_expiry_date",
+  "remaining_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "current_qty_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Current Qty (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Started On",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.custom_default_shelf_life_days",
+   "fieldname": "default_shelf_life_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Default Shelf Life (Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_avg_expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Avg Expiry Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remaining_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Remaining Days",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-01 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cust PAF ERP",
+ "name": "Feed Lot Item Stock",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

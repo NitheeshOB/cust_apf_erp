@@ -1,0 +1,217 @@
+{
+ "actions": [],
+ "creation": "2026-12-01 14:35:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "costing_pricing_section",
+  "consumption_overhead_pct",
+  "default_labour_charge_per_ton",
+  "costing_cb",
+  "default_selling_margin_pct",
+  "rate_cycle_section",
+  "valuation_cutoff_day",
+  "rate_cycle_frequency",
+  "rate_cycle_cb",
+  "rate_effective_start_day",
+  "auto_generate_price_sheets",
+  "weighbridge_bag_section",
+  "default_allowed_weighbridge_variance_pct",
+  "default_allowed_milling_variance_pct",
+  "default_empty_bag_tare_kg",
+  "weighbridge_bag_cb",
+  "enable_automatic_bag_tare_deduction",
+  "default_packaging_type",
+  "default_bag_size_kg",
+  "warehouse_defaults_section",
+  "default_raw_material_warehouse",
+  "warehouse_defaults_cb",
+  "default_quarantine_warehouse"
+ ],
+ "fields": [
+  {
+   "fieldname": "costing_pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Costing & Pricing Defaults"
+  },
+  {
+   "default": "1.5",
+   "description": "Factory overhead percentage applied on raw material consumption value.",
+   "fieldname": "consumption_overhead_pct",
+   "fieldtype": "Percent",
+   "label": "Consumption Overhead (%)"
+  },
+  {
+   "default": "0",
+   "description": "Fixed labour and handling charge per metric ton.",
+   "fieldname": "default_labour_charge_per_ton",
+   "fieldtype": "Currency",
+   "label": "Default Labour Charge per Ton"
+  },
+  {
+   "fieldname": "costing_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "8.0",
+   "description": "Standard selling markup percentage over cost price.",
+   "fieldname": "default_selling_margin_pct",
+   "fieldtype": "Percent",
+   "label": "Default Selling Margin (%)"
+  },
+  {
+   "fieldname": "rate_cycle_section",
+   "fieldtype": "Section Break",
+   "label": "Valuation Cutoff & Price Cycle"
+  },
+  {
+   "default": "Thursday",
+   "fieldname": "valuation_cutoff_day",
+   "fieldtype": "Select",
+   "label": "Valuation Cutoff Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "default": "Weekly",
+   "fieldname": "rate_cycle_frequency",
+   "fieldtype": "Select",
+   "label": "Rate Cycle Frequency",
+   "options": "Weekly\nBi-Weekly\nMonthly\nCustom"
+  },
+  {
+   "fieldname": "rate_cycle_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Friday",
+   "fieldname": "rate_effective_start_day",
+   "fieldtype": "Select",
+   "label": "Rate Effective Start Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "default": "0",
+   "description": "Automatically generate draft Weekly Feed Price Sheets on schedule.",
+   "fieldname": "auto_generate_price_sheets",
+   "fieldtype": "Check",
+   "label": "Auto Generate Price Sheets"
+  },
+  {
+   "fieldname": "weighbridge_bag_section",
+   "fieldtype": "Section Break",
+   "label": "Weighbridge, Milling & Bag Defaults"
+  },
+  {
+   "default": "0.5",
+   "description": "Allowed inward weighbridge variance percentage before triggering confirmation popup.",
+   "fieldname": "default_allowed_weighbridge_variance_pct",
+   "fieldtype": "Percent",
+   "label": "Allowed Weighbridge Variance (%)"
+  },
+  {
+   "default": "1.5",
+   "description": "Allowed milling yield variance percentage before triggering alert.",
+   "fieldname": "default_allowed_milling_variance_pct",
+   "fieldtype": "Percent",
+   "label": "Allowed Milling Variance (%)"
+  },
+  {
+   "default": "0.12",
+   "description": "Standard empty packaging bag tare weight in kg (e.g. 0.12 kg).",
+   "fieldname": "default_empty_bag_tare_kg",
+   "fieldtype": "Float",
+   "label": "Default Empty Bag Tare (kg)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "weighbridge_bag_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_automatic_bag_tare_deduction",
+   "fieldtype": "Check",
+   "label": "Enable Automatic Bag Tare Deduction"
+  },
+  {
+   "default": "Bagged",
+   "fieldname": "default_packaging_type",
+   "fieldtype": "Select",
+   "label": "Default Packaging Type",
+   "options": "Bagged\nBulk"
+  },
+  {
+   "default": "60",
+   "description": "Standard finished feed bag weight in kg (e.g. 60 kg bunny bags).",
+   "fieldname": "default_bag_size_kg",
+   "fieldtype": "Float",
+   "label": "Default Bag Size (kg)"
+  },
+  {
+   "fieldname": "warehouse_defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Warehouse Defaults"
+  },
+  {
+   "fieldname": "default_raw_material_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Raw Material Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "warehouse_defaults_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_quarantine_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Quarantine Warehouse",
+   "options": "Warehouse"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-01 14:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cust PAF ERP",
+ "name": "Feed Milling Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Purchase Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Manufacturing Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Stock Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Purchase User"
+  },
+  {
+   "read": 1,
+   "role": "Stock User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

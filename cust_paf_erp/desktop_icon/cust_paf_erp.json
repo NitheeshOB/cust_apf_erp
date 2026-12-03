@@ -1,0 +1,18 @@
+{
+ "app": "cust_paf_erp",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "shopping-cart",
+ "icon_type": "Link",
+ "idx": 1,
+ "label": "Cust PAF ERP",
+ "link_to": "Cust PAF ERP",
+ "link_type": "Workspace Sidebar",
+ "name": "Cust PAF ERP",
+ "owner": "Administrator",
+ "parent_icon": "",
+ "restrict_removal": 0,
+ "roles": [],
+ "standard": 1
+}

@@ -1,0 +1,16 @@
+{
+ "add_total_row": 0,
+ "creation": "2026-12-01 15:35:00.000000",
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Cust PAF ERP",
+ "name": "Price Comparison Report",
+ "ref_doctype": "Weekly Feed Price Sheet",
+ "report_name": "Price Comparison Report",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Sales Manager"},
+  {"role": "Manufacturing Manager"}
+ ]
+}

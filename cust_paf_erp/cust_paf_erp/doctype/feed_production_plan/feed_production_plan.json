@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "autoname": "format:FPP-{YYYY}-{#####}",
+ "creation": "2026-12-01 15:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_details_section",
+  "plan_title",
+  "plan_date",
+  "company",
+  "plan_details_cb",
+  "formula",
+  "planned_tonnage",
+  "stock_status",
+  "work_orders_generated",
+  "amended_from",
+  "items_section",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_details_section",
+   "fieldtype": "Section Break",
+   "label": "Daily Feed Production Plan"
+  },
+  {
+   "fieldname": "plan_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plan Title",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "plan_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Plan Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plan_details_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "formula",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Feed Formula",
+   "options": "Feed Formula Master",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "Whole integer tons (1,000 kg batch multiples only).",
+   "fieldname": "planned_tonnage",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Planned Tonnage (Tons)",
+   "reqd": 1
+  },
+  {
+   "default": "Pending Check",
+   "fieldname": "stock_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Stock Status",
+   "options": "Pending Check\nSufficient Stock\nStock Shortage Detected",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "work_orders_generated",
+   "fieldtype": "Check",
+   "label": "Work Orders Generated",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Feed Production Plan",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "Ingredient Requirements & Lot Availability"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Plan Items",
+   "options": "Feed Production Plan Item",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-01 15:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cust PAF ERP",
+ "name": "Feed Production Plan",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

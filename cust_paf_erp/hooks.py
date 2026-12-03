@@ -8,18 +8,17 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe", "erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "cust_paf_erp",
-# 		"logo": "/assets/cust_paf_erp/logo.png",
-# 		"title": "Cust PAF ERP",
-# 		"route": "/cust_paf_erp",
-# 		"has_permission": "cust_paf_erp.api.permission.has_app_permission",
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "cust_paf_erp",
+		"logo": "/assets/cust_paf_erp/images/paf-logo.svg",
+		"title": "Cust PAF ERP",
+		"route": "/desk/cust-paf-erp",
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -52,7 +51,17 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Purchase Order": "public/js/purchase_order.js",
+	"Purchase Receipt": "public/js/purchase_receipt.js",
+	"Stock Entry": "public/js/stock_entry.js",
+	"Sales Order": "public/js/sales_order.js",
+	"Delivery Note": "public/js/delivery_note.js",
+}
+doctype_list_js = {
+	"Purchase Order": "public/js/purchase_order_list.js",
+	"Purchase Receipt": "public/js/purchase_receipt_list.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -96,7 +105,8 @@ app_license = "mit"
 # ------------
 
 # before_install = "cust_paf_erp.install.before_install"
-# after_install = "cust_paf_erp.install.after_install"
+after_install = "cust_paf_erp.setup.install.after_install"
+after_migrate = "cust_paf_erp.setup.install.after_migrate"
 
 # Uninstallation
 # ------------
@@ -159,13 +169,51 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Purchase Order": {
+		"validate": "cust_paf_erp.buying.po_hooks.validate_purchase_order",
+		"before_update_after_submit": "cust_paf_erp.buying.po_hooks.validate_purchase_order_update_after_submit",
+		"before_cancel": "cust_paf_erp.buying.po_hooks.before_cancel_purchase_order",
+		"on_update_after_submit": "cust_paf_erp.buying.po_hooks.on_update_after_submit_po",
+	},
+	"Purchase Receipt": {
+		"validate": [
+			"cust_paf_erp.buying.po_hooks.validate_linked_po_approved",
+			"cust_paf_erp.stock.weighbridge_hooks.validate_purchase_receipt",
+		],
+		"on_submit": "cust_paf_erp.stock.lot_engine.sync_inward_to_lot",
+		"on_cancel": "cust_paf_erp.stock.lot_engine.sync_inward_to_lot",
+		"before_cancel": "cust_paf_erp.stock.weighbridge_hooks.before_cancel_purchase_receipt",
+	},
+	"Purchase Invoice": {
+		"validate": "cust_paf_erp.buying.po_hooks.validate_linked_po_approved",
+	},
+	"Stock Entry": {
+		"before_validate": "cust_paf_erp.stock.lot_engine.before_validate_stock_entry_lots",
+		"validate": [
+			"cust_paf_erp.buying.po_hooks.validate_linked_po_approved",
+			"cust_paf_erp.stock.lot_engine.validate_stock_entry_lots",
+			"cust_paf_erp.manufacturing.milling_hooks.validate_milling_stock_entry",
+		],
+		"on_submit": "cust_paf_erp.stock.lot_engine.sync_stock_entry_to_lot",
+		"on_cancel": "cust_paf_erp.stock.lot_engine.sync_stock_entry_to_lot",
+	},
+	"Sales Order": {
+		"validate": "cust_paf_erp.selling.sales_hooks.validate_sales_order",
+	},
+	"Delivery Note": {
+		"validate": "cust_paf_erp.stock.weighbridge_hooks.process_delivery_note_exact_net_dispatch",
+	},
+}
+
+scheduler_events = {
+	"daily": [
+		"cust_paf_erp.stock.expiry_alerts.send_lot_expiry_alerts"
+	],
+	"weekly": [
+		"cust_paf_erp.cust_paf_erp.doctype.weekly_feed_price_sheet.weekly_feed_price_sheet.auto_generate_weekly_price_sheet"
+	]
+}
 
 # Scheduled Tasks
 # ---------------

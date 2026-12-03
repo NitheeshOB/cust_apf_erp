@@ -1,0 +1,224 @@
+{
+ "actions": [],
+ "autoname": "field:lot_name",
+ "creation": "2026-12-01 15:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lot_details_section",
+  "lot_name",
+  "warehouse",
+  "storage_type",
+  "available_space_kg",
+  "lot_details_cb",
+  "fill_status",
+  "total_capacity_kg",
+  "current_stock_kg",
+  "dates_qc_section",
+  "filling_start_date",
+  "filled_date",
+  "handling_labour_charges",
+  "dates_qc_cb",
+  "avg_moisture_percentage",
+  "grain_count_100g",
+  "items_section",
+  "items_in_stock",
+  "lot_history_section",
+  "lot_history_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "lot_details_section",
+   "fieldtype": "Section Break",
+   "label": "Lot & Storage Configuration"
+  },
+  {
+   "fieldname": "lot_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Lot Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "default": "Silo",
+   "fieldname": "storage_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Storage Type",
+   "options": "Silo\nFlat Bay\nLiquid Tank\nMedicine Store",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lot_details_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Empty",
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "fill_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Fill Status",
+   "options": "Empty\nFilling\nFilled\nIn-Consumption\nClosed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_capacity_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Capacity (kg)",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "current_stock_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Current Stock (kg)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "available_space_kg",
+   "fieldtype": "Float",
+   "label": "Available Space (kg)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "dates_qc_section",
+   "fieldtype": "Section Break",
+   "label": "Filling Lifecycle & Quality"
+  },
+  {
+   "fieldname": "filling_start_date",
+   "fieldtype": "Date",
+   "label": "Filling Start Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "filled_date",
+   "fieldtype": "Date",
+   "label": "Filled Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dates_qc_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "avg_moisture_percentage",
+   "fieldtype": "Percent",
+   "label": "Avg Moisture (%)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "grain_count_100g",
+   "fieldtype": "Float",
+   "label": "Grain Count per 100 g"
+  },
+  {
+   "default": "0",
+   "fieldname": "handling_labour_charges",
+   "fieldtype": "Currency",
+   "label": "Handling / Labour Charges"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "Items in Lot & Weighted Expiry"
+  },
+  {
+   "fieldname": "items_in_stock",
+   "fieldtype": "Table",
+   "label": "Items in Stock",
+   "options": "Feed Lot Item Stock",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "lot_history_section",
+   "fieldtype": "Section Break",
+   "label": "Lot History"
+  },
+  {
+   "fieldname": "lot_history_html",
+   "fieldtype": "HTML",
+   "label": "Lot Stock Movement History"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-02 18:03:14.691654",
+ "modified_by": "Administrator",
+ "module": "Cust PAF ERP",
+ "name": "Feed Lot Master",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,18 @@
+{
+ "add_total_row": 0,
+ "creation": "2026-12-01 15:35:00.000000",
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Cust PAF ERP",
+ "name": "Lot Variance Report",
+ "ref_doctype": "Purchase Receipt",
+ "report_name": "Lot Variance Report",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Purchase Manager"},
+  {"role": "Stock Manager"},
+  {"role": "Manufacturing Manager"},
+  {"role": "Sales Manager"}
+ ]
+}
